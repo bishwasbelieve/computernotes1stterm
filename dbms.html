@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Unit 1: Database Management System - Notes & Answers</title>
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            padding: 0 10px 30px 10px;
+        }
+        h1 {
+            background: #1976d2;
+            color: #fff;
+            padding: 16px 0;
+            margin: 0 0 24px 0;
+            text-align: center;
+            font-size: 2em;
+        }
+        h2 {
+            color: #1976d2;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 4px;
+        }
+        h3 {
+            color: #1565c0;
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-size: 1em;
+        }
+        ul {
+            background: #fff;
+            border-radius: 4px;
+            padding: 12px 18px;
+            margin: 10px 0 16px 0;
+        }
+        li {
+            margin-bottom: 7px;
+        }
+        p {
+            margin: 10px 0 16px 0;
+        }
+        code, pre {
+            background: #eee;
+            color: #222;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: Consolas, monospace;
+            display: block;
+            margin: 10px 0 16px 0;
+            overflow-x: auto;
+        }
+        .inline-code {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 1em;
+            font-family: Consolas, monospace;
+            display: inline;
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.2em;
+                padding: 10px 0;
+            }
+            ul {
+                padding: 8px 10px;
+            }
+            code, pre {
+                font-size: 0.95em;
+                padding: 4px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>Unit 1: Database Management System - Notes & Answers</h1>
+
+<h2>Data, Information, Features of Information</h2>
+<ul>
+    <li><strong>Data:</strong> Data refers to raw, unorganized facts that need to be processed. Data can be numbers, characters, symbols, images, or even sounds. For example, a list of numbers like 23, 45, 67 or names like "John", "Alice" are data. Data alone does not have meaning until it is interpreted.</li>
+    <li><strong>Information:</strong> Information is processed data that has meaning and is useful for decision-making. When data is organized, structured, and presented in a given context, it becomes information. For example, "John is 23 years old" is information derived from the data "John" and "23". Information helps in reducing uncertainty and aids in decision making.</li>
+    <li><strong>Features of Information:</strong> Good information should be accurate (free from errors), timely (available when needed), relevant (useful for the purpose), complete (contains all necessary details), concise (brief and to the point), and reliable (can be trusted).</li>
+</ul>
+
+<h2>Database and its Purpose</h2>
+<ul>
+    <li><strong>Database:</strong> A database is a systematic and organized collection of related data stored electronically. It allows data to be easily accessed, managed, and updated. Databases can store large amounts of data efficiently and support multiple users.</li>
+    <li><strong>Purpose:</strong> The main purpose of a database is to provide a way to store, retrieve, and manage data efficiently. It helps in maintaining data integrity, security, and consistency. Databases support data sharing among users, reduce data redundancy, and facilitate backup and recovery.</li>
+</ul>
+
+<h2>Terminologies in Database</h2>
+<ul>
+    <li><strong>Table:</strong> A table is a collection of data organized in rows and columns. Each table represents an entity (e.g., Students, Courses).</li>
+    <li><strong>Field:</strong> A field is a column in a table that stores a specific attribute of the entity (e.g., Name, Age).</li>
+    <li><strong>Record:</strong> A record is a row in a table that represents a single instance of the entity (e.g., one student).</li>
+    <li><strong>Tuple:</strong> Tuple is another term for record, commonly used in relational databases.</li>
+    <li><strong>Object:</strong> In object-oriented databases, an object is an entity with attributes (data) and behavior (methods).</li>
+    <li><strong>Keys:</strong> Keys are attributes used to identify records uniquely. Types include Primary Key (unique identifier), Foreign Key (links tables), and Candidate Key (potential primary key).</li>
+</ul>
+
+<h2>Data Types</h2>
+<ul>
+    <li><strong>Integer:</strong> Used to store whole numbers without decimals (e.g., 1, 100).</li>
+    <li><strong>Float:</strong> Used to store numbers with decimal points (e.g., 3.14, 2.5).</li>
+    <li><strong>Char:</strong> Used to store a single character (e.g., 'A').</li>
+    <li><strong>Varchar:</strong> Used to store variable-length strings (e.g., "John", "Database").</li>
+    <li><strong>Date:</strong> Used to store date values (e.g., '2024-06-01').</li>
+</ul>
+
+<h2>Data Dictionary</h2>
+<ul>
+    <li>A data dictionary is a centralized repository that stores metadata, which is data about data. It contains information about table structures, field types, constraints, relationships, and other database objects. The data dictionary helps in managing, understanding, and controlling the database.</li>
+</ul>
+
+<h2>Database Management System (DBMS)</h2>
+<ul>
+    <li><strong>Introduction:</strong> A DBMS is software that enables users to create, manage, and manipulate databases. It acts as an interface between the database and users or application programs.</li>
+    <li><strong>Objectives:</strong> The main objectives of DBMS are to ensure data integrity (accuracy and consistency), security (protection from unauthorized access), efficient data access, and support for multiple users.</li>
+    <li><strong>Advantages:</strong> DBMS reduces data redundancy (duplicate data), improves data consistency, supports backup and recovery, provides data security, and allows concurrent access by multiple users.</li>
+    <li><strong>Disadvantages:</strong> DBMS can be costly to implement and maintain, complex to manage, requires skilled staff, and may introduce performance overhead due to additional processing.</li>
+</ul>
+
+<h2>Types of Database Model</h2>
+<ul>
+    <li><strong>Hierarchical:</strong> Organizes data in a tree-like structure with parent-child relationships. Each child has only one parent. Example: File system directories.</li>
+    <li><strong>Network:</strong> Organizes data as a graph, allowing many-to-many relationships. Each record can have multiple parent and child records. Example: Telecom networks.</li>
+    <li><strong>Relational:</strong> Stores data in tables (relations) and uses keys to establish relationships. Most widely used model. Example: SQL databases.</li>
+    <li><strong>Entity Relational:</strong> Uses ER diagrams to visually model entities, attributes, and relationships. Helps in designing relational databases.</li>
+</ul>
+
+<h2>Integrity Constraints and Types</h2>
+<ul>
+    <li><strong>Domain:</strong> Restricts the values that can be stored in a field (e.g., age must be between 0 and 120).</li>
+    <li><strong>Entity:</strong> Ensures each record is unique, usually enforced by primary key.</li>
+    <li><strong>Referential:</strong> Maintains consistency between related tables using foreign keys (e.g., student_id in enrollment table must exist in students table).</li>
+    <li><strong>Keys:</strong> Used to enforce constraints and relationships, ensuring data integrity and uniqueness.</li>
+</ul>
+
+<h2>Normalization</h2>
+<ul>
+    <li><strong>Introduction:</strong> Normalization is the process of organizing data in a database to minimize redundancy and improve data integrity. It involves dividing tables and defining relationships.</li>
+    <li><strong>Normal Forms:</strong> Normalization is done in stages called normal forms: 1NF, 2NF, 3NF, etc.</li>
+    <li><strong>1NF:</strong> Ensures each field contains atomic (indivisible) values and there are no repeating groups.</li>
+    <li><strong>2NF:</strong> Achieved when the table is in 1NF and all non-key attributes are fully dependent on the primary key (no partial dependency).</li>
+    <li><strong>3NF:</strong> Achieved when the table is in 2NF and all attributes are only dependent on the primary key (no transitive dependency).</li>
+    <li><strong>Advantages:</strong> Reduces data redundancy, improves data integrity, and makes maintenance easier.</li>
+    <li><strong>Disadvantages:</strong> May lead to complex queries and joins, which can impact performance.</li>
+</ul>
+
+<h2>Centralized and Distributed Database (with diagram)</h2>
+<ul>
+    <li><strong>Centralized:</strong> All data is stored at a single location, managed by one central server. Easier to manage and secure but has a single point of failure and limited scalability.</li>
+    <li><strong>Distributed:</strong> Data is stored across multiple locations or servers. Offers high availability and scalability but is complex to manage and may face data consistency issues.</li>
+    <li><strong>Advantages (Centralized):</strong> Simple management, strong security, easy backup and recovery.</li>
+    <li><strong>Disadvantages (Centralized):</strong> Single point of failure, difficult to scale, possible bottlenecks.</li>
+    <li><strong>Advantages (Distributed):</strong> High availability, fault tolerance, scalable to large systems.</li>
+    <li><strong>Disadvantages (Distributed):</strong> Complex management, synchronization and consistency challenges, higher cost.</li>
+    <li><strong>Comparison:</strong> Centralized databases are easier to manage but less robust; distributed databases are more complex but offer better scalability and reliability.</li>
+</ul>
+<img src="https://i.imgur.com/9QhQw7x.png" alt="Centralized vs Distributed Database Diagram" style="max-width:100%;height:auto;">
+
+<h2>Database Security</h2>
+<ul>
+    <li><strong>Introduction:</strong> Database security involves protecting data from unauthorized access, misuse, or threats. It ensures confidentiality, integrity, and availability of data.</li>
+    <li><strong>Challenges:</strong> Common challenges include data breaches, insider threats, malware attacks, and SQL injection vulnerabilities.</li>
+    <li><strong>Security Measures:</strong> Security can be enhanced using authentication (verifying user identity), authorization (controlling access), encryption (protecting data), regular backups, and auditing (tracking changes and access).</li>
+</ul>
+
+<h2>DBA and Roles of DBA</h2>
+<ul>
+    <li><strong>DBA (Database Administrator):</strong> A DBA is responsible for managing and maintaining the DBMS. They ensure the database runs efficiently and securely.</li>
+    <li><strong>Roles:</strong> Key roles include installation and configuration of DBMS, backup and recovery, security management, performance tuning, user management, and troubleshooting.</li>
+</ul>
+<h2>ER Diagrams</h2>
+<ul>
+    <li><strong>Introduction:</strong> ER (Entity-Relationship) diagrams are graphical tools used to model the structure of a database. They show entities, attributes, and relationships.</li>
+    <li><strong>Entity:</strong> An entity is an object with a distinct existence (e.g., Student, Course).</li>
+    <li><strong>Attributes:</strong> Attributes are properties or characteristics of an entity (e.g., Student has Name, Age).</li>
+    <li><strong>Relationships:</strong> Relationships show how entities are associated (e.g., Student enrolls in Course).</li>
+    <li><strong>Cardinality:</strong> Cardinality defines the number of instances in a relationship (one-to-one, one-to-many, many-to-many).</li>
+    <li><strong>Degree:</strong> Degree is the number of entities involved in a relationship (binary, ternary).</li>
+    <li><strong>Symbols:</strong> Rectangle for entity, ellipse for attribute, diamond for relationship, and line for link.</li>
+</ul>
+<!-- Simple ER Diagram Example using SVG -->
+<svg width="500" height="220" style="background:#fff;display:block;margin:20px auto;">
+    <!-- Entities -->
+    <rect x="40" y="40" width="100" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+    <text x="90" y="65" text-anchor="middle" font-size="16" fill="#1976d2">Student</text>
+    <rect x="360" y="40" width="100" height="40" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+    <text x="410" y="65" text-anchor="middle" font-size="16" fill="#1976d2">Course</text>
+    <!-- Relationship -->
+    <polygon points="220,60 260,40 300,60 260,80" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+    <text x="260" y="62" text-anchor="middle" font-size="15" fill="#fbc02d">Enrolls</text>
+    <!-- Attributes for Student -->
+    <ellipse cx="90" cy="120" rx="40" ry="18" fill="#fff" stroke="#1976d2" stroke-width="1.5"/>
+    <text x="90" y="125" text-anchor="middle" font-size="13" fill="#1976d2">Name</text>
+    <ellipse cx="90" cy="160" rx="40" ry="18" fill="#fff" stroke="#1976d2" stroke-width="1.5"/>
+    <text x="90" y="165" text-anchor="middle" font-size="13" fill="#1976d2">Age</text>
+    <!-- Attributes for Course -->
+    <ellipse cx="410" cy="120" rx="50" ry="18" fill="#fff" stroke="#1976d2" stroke-width="1.5"/>
+    <text x="410" y="125" text-anchor="middle" font-size="13" fill="#1976d2">Course Name</text>
+    <!-- Lines -->
+    <line x1="140" y1="60" x2="220" y2="60" stroke="#1976d2" stroke-width="2"/>
+    <line x1="360" y1="60" x2="300" y2="60" stroke="#1976d2" stroke-width="2"/>
+    <line x1="90" y1="80" x2="90" y2="102" stroke="#1976d2" stroke-width="1.5"/>
+    <line x1="90" y1="80" x2="90" y2="142" stroke="#1976d2" stroke-width="1.5"/>
+    <line x1="410" y1="80" x2="410" y2="102" stroke="#1976d2" stroke-width="1.5"/>
+    <!-- Cardinality -->
+    <text x="170" y="55" font-size="13" fill="#1976d2">1</text>
+    <text x="330" y="55" font-size="13" fill="#1976d2">N</text>
+</svg>
+<p style="text-align:center;font-size:0.95em;color:#444;">Example ER Diagram: A Student <span style="color:#fbc02d;">enrolls</span> in multiple Courses.<br>Cardinality: One student can enroll in many courses (1:N).</p>
+<img src="https://i.imgur.com/3QwQw7x.png" alt="ER Diagram Symbols" style="max-width:100%;height:auto;">
+<h2>SQL (DDL and DML)</h2>
+<ul>
+    <li><strong>DDL (Data Definition Language):</strong> DDL commands are used to define and modify the structure of database objects. Examples include <span class="inline-code">CREATE</span> (create tables), <span class="inline-code">ALTER</span> (modify tables), and <span class="inline-code">DROP</span> (delete tables).</li>
+    <li><strong>DML (Data Manipulation Language):</strong> DML commands are used to manipulate data within tables. Examples include <span class="inline-code">INSERT</span> (add data), <span class="inline-code">UPDATE</span> (modify data), <span class="inline-code">DELETE</span> (remove data), and <span class="inline-code">SELECT</span> (retrieve data).</li>
+</ul>
+<table style="width:100%;background:#fff;border-collapse:collapse;margin:12px 0;">
+    <thead>
+        <tr style="background:#1976d2;color:#fff;">
+            <th style="padding:8px;border:1px solid #ddd;">Feature</th>
+            <th style="padding:8px;border:1px solid #ddd;">DDL</th>
+            <th style="padding:8px;border:1px solid #ddd;">DML</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="padding:8px;border:1px solid #ddd;">Purpose</td>
+            <td style="padding:8px;border:1px solid #ddd;">Defines and modifies database structure</td>
+            <td style="padding:8px;border:1px solid #ddd;">Manages and manipulates data in tables</td>
+        </tr>
+        <tr>
+            <td style="padding:8px;border:1px solid #ddd;">Examples</td>
+            <td style="padding:8px;border:1px solid #ddd;"><span class="inline-code">CREATE</span>, <span class="inline-code">ALTER</span>, <span class="inline-code">DROP</span>, <span class="inline-code">TRUNCATE</span></td>
+            <td style="padding:8px;border:1px solid #ddd;"><span class="inline-code">INSERT</span>, <span class="inline-code">UPDATE</span>, <span class="inline-code">DELETE</span>, <span class="inline-code">SELECT</span></td>
+        </tr>
+        <tr>
+            <td style="padding:8px;border:1px solid #ddd;">Effect</td>
+            <td style="padding:8px;border:1px solid #ddd;">Changes schema or structure</td>
+            <td style="padding:8px;border:1px solid #ddd;">Changes data only</td>
+        </tr>
+        <tr>
+            <td style="padding:8px;border:1px solid #ddd;">Transaction Control</td>
+            <td style="padding:8px;border:1px solid #ddd;">Auto-committed (cannot be rolled back in most DBMS)</td>
+            <td style="padding:8px;border:1px solid #ddd;">Can be rolled back or committed</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Summary:</strong> DDL is used for defining and changing the structure of database objects, while DML is used for managing the data inside those objects. DDL commands affect the schema, and DML commands affect the data.</p>
+
+<h2>Data Constraints</h2>
+<ul>
+    <li><strong>NOT NULL:</strong> Ensures that a field must have a value and cannot be left empty.</li>
+    <li><strong>UNIQUE:</strong> Ensures that all values in a field are unique and no duplicates are allowed.</li>
+    <li><strong>PRIMARY KEY:</strong> Uniquely identifies each record in a table. Combines NOT NULL and UNIQUE constraints.</li>
+    <li><strong>AUTO INCREMENT:</strong> Automatically increases the value of a numeric field for new records, often used for primary keys.</li>
+</ul>
+
+<h2>Operators</h2>
+<ul>
+    <li><strong>AND:</strong> Combines two conditions; both must be true for the result to be true.</li>
+    <li><strong>OR:</strong> Combines two conditions; at least one must be true for the result to be true.</li>
+    <li><strong>NOT:</strong> Negates a condition; returns true if the condition is false.</li>
+</ul>
+
+<h2>Where Clause</h2>
+<pre>
+SELECT * FROM students WHERE age &gt; 18;
+</pre>
+<p>The WHERE clause is used to filter records based on specified conditions. Only records that meet the condition are returned.</p>
+
+<h2>Order By</h2>
+<pre>
+SELECT * FROM students ORDER BY name ASC;
+</pre>
+<p>The ORDER BY clause is used to sort the result set by one or more columns. ASC sorts in ascending order, DESC in descending order.</p>
+<h2>SQL JOIN (inner, left, right, full with example)</h2>
+<ul>
+    <li><strong>INNER JOIN:</strong> Returns rows that have matching values in both tables. Used to combine related data.</li>
+    <li><strong>LEFT JOIN:</strong> Returns all rows from the left table and matching rows from the right table. Non-matching rows from the right table are returned as NULL.</li>
+    <li><strong>RIGHT JOIN:</strong> Returns all rows from the right table and matching rows from the left table. Non-matching rows from the left table are returned as NULL.</li>
+    <li><strong>FULL JOIN:</strong> Returns all rows when there is a match in either table. Non-matching rows are returned as NULL from the table without a match.</li>
+</ul>
+
+<h3>Sample Database</h3>
+<p><strong>students</strong> table:</p>
+<table style="width:300px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">id</th>
+        <th style="padding:6px;border:1px solid #ddd;">name</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_id</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">1</td><td style="padding:6px;border:1px solid #ddd;">Alice</td><td style="padding:6px;border:1px solid #ddd;">101</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">2</td><td style="padding:6px;border:1px solid #ddd;">Bob</td><td style="padding:6px;border:1px solid #ddd;">102</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">3</td><td style="padding:6px;border:1px solid #ddd;">Charlie</td><td style="padding:6px;border:1px solid #ddd;">NULL</td></tr>
+</table>
+<p><strong>courses</strong> table:</p>
+<table style="width:300px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">id</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_name</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">101</td><td style="padding:6px;border:1px solid #ddd;">Math</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">102</td><td style="padding:6px;border:1px solid #ddd;">Science</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">103</td><td style="padding:6px;border:1px solid #ddd;">English</td></tr>
+</table>
+
+<pre>
+-- INNER JOIN
+SELECT students.name, courses.course_name
+FROM students
+INNER JOIN courses ON students.course_id = courses.id;
+</pre>
+<table style="width:350px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">name</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_name</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Alice</td><td style="padding:6px;border:1px solid #ddd;">Math</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Bob</td><td style="padding:6px;border:1px solid #ddd;">Science</td></tr>
+</table>
+
+<pre>
+-- LEFT JOIN
+SELECT students.name, courses.course_name
+FROM students
+LEFT JOIN courses ON students.course_id = courses.id;
+</pre>
+<table style="width:350px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">name</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_name</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Alice</td><td style="padding:6px;border:1px solid #ddd;">Math</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Bob</td><td style="padding:6px;border:1px solid #ddd;">Science</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Charlie</td><td style="padding:6px;border:1px solid #ddd;">NULL</td></tr>
+</table>
+
+<pre>
+-- RIGHT JOIN
+SELECT students.name, courses.course_name
+FROM students
+RIGHT JOIN courses ON students.course_id = courses.id;
+</pre>
+<table style="width:350px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">name</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_name</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Alice</td><td style="padding:6px;border:1px solid #ddd;">Math</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Bob</td><td style="padding:6px;border:1px solid #ddd;">Science</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">NULL</td><td style="padding:6px;border:1px solid #ddd;">English</td></tr>
+</table>
+
+<pre>
+-- FULL JOIN (syntax may vary by DBMS)
+SELECT students.name, courses.course_name
+FROM students
+FULL OUTER JOIN courses ON students.course_id = courses.id;
+</pre>
+<table style="width:350px;background:#fff;border-collapse:collapse;margin-bottom:10px;">
+    <tr style="background:#1976d2;color:#fff;">
+        <th style="padding:6px;border:1px solid #ddd;">name</th>
+        <th style="padding:6px;border:1px solid #ddd;">course_name</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Alice</td><td style="padding:6px;border:1px solid #ddd;">Math</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Bob</td><td style="padding:6px;border:1px solid #ddd;">Science</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">Charlie</td><td style="padding:6px;border:1px solid #ddd;">NULL</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">NULL</td><td style="padding:6px;border:1px solid #ddd;">English</td></tr>
+</table>
+
+<p>Joins are used to combine rows from two or more tables based on related columns. They help in retrieving meaningful information from multiple tables.</p>
+</body>
+</html>
+</tr></tbody></table></tr></table></tr></tr></table></tr></table></tr>

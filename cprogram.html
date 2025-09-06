@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unit 4: C Programming Notes (Detailed)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f9f9f9; }
+        h1, h2, h3 { color: #2c3e50; }
+        ul, ol { margin-bottom: 20px; }
+        code, pre { background: #eef; padding: 2px 6px; border-radius: 4px; }
+        .section { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #eee; padding: 20px; margin-bottom: 30px; }
+        .example { background: #f4f8ff; border-left: 4px solid #3498db; padding: 10px 20px; margin: 10px 0; }
+        .detail { margin-bottom: 10px; }
+        .subpoint { margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Unit 4: C Programming Notes (Detailed)</h1>
+
+    <div class="section">
+        <h2>Functions</h2>
+        <ul>
+            <li class="detail"><b>Introduction:</b> 
+                <ul>
+                    <li class="subpoint">A function is a self-contained block of statements that performs a specific task.</li>
+                    <li class="subpoint">Functions promote modularity, code reuse, and separation of concerns.</li>
+                    <li class="subpoint">Every C program has at least one function: <code>main()</code>.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Syntax:</b> 
+                <ul>
+                    <li class="subpoint"><code>return_type function_name(parameter_list) { /* body */ }</code></li>
+                    <li class="subpoint">Example: <code>int add(int a, int b) { return a + b; }</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Purpose:</b> 
+                <ul>
+                    <li class="subpoint">Divide a large program into smaller, manageable pieces.</li>
+                    <li class="subpoint">Improve readability and maintainability.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Advantages:</b>
+                <ul>
+                    <li class="subpoint">Reusability: Functions can be called multiple times.</li>
+                    <li class="subpoint">Easier debugging: Isolate errors to specific functions.</li>
+                    <li class="subpoint">Better organization: Logical grouping of code.</li>
+                    <li class="subpoint">Reduced code redundancy.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Components:</b> 
+                <ul>
+                    <li class="subpoint"><b>Prototype:</b> Declaration of function before its use. Example: <code>int add(int, int);</code></li>
+                    <li class="subpoint"><b>Definition:</b> Actual body of the function.</li>
+                    <li class="subpoint"><b>Call:</b> Invoking the function. Example: <code>add(5, 7);</code></li>
+                    <li class="subpoint"><b>Return Statement:</b> Returns value to caller. Example: <code>return sum;</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Types:</b> 
+                <ul>
+                    <li class="subpoint"><b>Library Functions:</b> Predefined (e.g., <code>printf()</code>, <code>scanf()</code>, <code>strlen()</code>, <code>sqrt()</code>).</li>
+                    <li class="subpoint"><b>User Defined Functions:</b> Created by programmer for specific tasks.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Passing Arguments:</b>
+                <ul>
+                    <li class="subpoint"><b>Call By Value:</b> Copies value; changes do not affect original. Used for safety and simplicity.</li>
+                    <li class="subpoint"><b>Call By Reference:</b> Passes address; changes affect original. Used for efficiency and when modification is needed.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Variable Scope:</b>
+                <ul>
+                    <li class="subpoint"><b>Local:</b> Declared inside function; accessible only there. Lifetime is limited to function execution.</li>
+                    <li class="subpoint"><b>Global:</b> Declared outside all functions; accessible everywhere. Lifetime is entire program execution.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Storage Class:</b>
+                <ul>
+                    <li class="subpoint"><b>Automatic (<code>auto</code>):</b> Default for local variables. Allocated at function entry, deallocated at exit.</li>
+                    <li class="subpoint"><b>External (<code>extern</code>):</b> Global variables. Used to declare a variable defined elsewhere.</li>
+                    <li class="subpoint"><b>Static (<code>static</code>):</b> Retains value between function calls. Scope is local, lifetime is entire program.</li>
+                    <li class="subpoint"><b>Register (<code>register</code>):</b> Stored in CPU register for fast access. Used for frequently accessed variables.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Function with Array (Example):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+void printArray(int arr[], int n) {
+    for(int i=0; i&lt;n; i++)
+        printf("%d ", arr[i]);
+    printf("\nExecuted by Bishwas Ghimire\n");
+}
+int main() {
+    int arr[3] = {1, 2, 3};
+    printArray(arr, 3);
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe
+1 2 3 <br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Simple Function Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+void greet() {
+    printf("Hello from function!\n");
+    printf("\nExecuted by Bishwas Ghimire\n");
+}
+int main() {
+    greet();
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe
+Hello from function!<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Function Returning Value Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+int add(int a, int b) {
+    return a + b;
+}
+int main() {
+    int sum = add(5, 7);
+    printf("Sum is %d\n", sum);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe
+Sum is 12<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Call by Reference Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("\nExecuted by Bishwas Ghimire\n");
+}
+int main() {
+    int x = 2, y = 3;
+    swap(&x, &y);
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+Executed by Bishwas Ghimire
+x = 3, y = 2
+                </div>
+            </li>
+            <li class="detail"><b>Recursive Function:</b> 
+                <ul>
+                    <li class="subpoint">A function calling itself directly or indirectly.</li>
+                    <li class="subpoint">Useful for problems like factorial, Fibonacci, tree traversal, etc.</li>
+                    <li class="subpoint">Requires a base case to avoid infinite recursion.</li>
+                </ul>
+                <div class="example">
+<pre>
+int factorial(int n) {
+    if(n==0) return 1;
+    else return n * factorial(n-1);
+}
+</pre>
+                </div>
+            </li>
+            <li class="detail"><b>Advantages:</b> Code reuse, modularity, easier testing, abstraction.</li>
+            <li class="detail"><b>Disadvantages:</b> Overhead of function calls, stack usage in recursion, possible stack overflow.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Structure and Union</h2>
+        <h3>Structure</h3>
+        <ul>
+            <li class="detail"><b>Introduction:</b> 
+                <ul>
+                    <li class="subpoint">Structure is a user-defined data type that groups different data types under a single name.</li>
+                    <li class="subpoint">Useful for representing records (e.g., student, employee).</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Syntax:</b> 
+                <ul>
+                    <li class="subpoint"><code>struct struct_name { data_type member1; ... };</code></li>
+                    <li class="subpoint">Example: <code>struct Student { int id; char name[20]; };</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Structure Size:</b> 
+                <ul>
+                    <li class="subpoint">Sum of sizes of all members (may include padding for alignment).</li>
+                    <li class="subpoint">Use <code>sizeof(struct_name)</code> to get size.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Accessing Members (Example):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+struct Student { int id; char name[20]; };
+int main() {
+    struct Student s1;
+    s1.id = 101;
+    strcpy(s1.name, "John");
+    printf("ID: %d, Name: %s\n", s1.id, s1.name);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+ID: 101, Name: John<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Nested Structure:</b> 
+                <ul>
+                    <li class="subpoint">Structure within another structure.</li>
+                    <li class="subpoint">Useful for hierarchical data (e.g., student with date of birth).</li>
+                </ul>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+struct Date { int day, month, year; };
+struct Student { int id; struct Date dob; };
+int main() {
+    struct Student s = {101, {15, 8, 2000}};
+    printf("ID: %d, DOB: %02d/%02d/%d\n", s.id, s.dob.day, s.dob.month, s.dob.year);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+ID: 101, DOB: 15/08/2000<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Array of Structure:</b> 
+                <ul>
+                    <li class="subpoint">Multiple records of structure.</li>
+                    <li class="subpoint">Useful for storing lists (e.g., students, employees).</li>
+                </ul>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+struct Student { int id; char name[20]; };
+int main() {
+    struct Student arr[2] = {{101, "John"}, {102, "Alice"}};
+    for(int i=0; i&lt;2; i++)
+        printf("ID: %d, Name: %s\n", arr[i].id, arr[i].name);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+ID: 101, Name: John<br>
+ID: 102, Name: Alice<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Passing Structure to Function:</b>
+                <ul>
+                    <li class="subpoint">Pass by value: Copies structure.</li>
+                    <li class="subpoint">Pass by reference: Pass pointer to structure for efficiency.</li>
+                </ul>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+struct Student { int id; char name[20]; };
+void printStudent(struct Student s) {
+    printf("ID: %d, Name: %s\n", s.id, s.name);
+    printf("\nExecuted by Bishwas Ghimire\n");
+}
+int main() {
+    struct Student s = {101, "John"};
+    printStudent(s);
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+ID: 101, Name: John<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+        </ul>
+        <h3>Union</h3>
+        <ul>
+            <li class="detail"><b>Introduction:</b> 
+                <ul>
+                    <li class="subpoint">Union is a user-defined data type where all members share the same memory location.</li>
+                    <li class="subpoint">Only one member can be used at a time.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Syntax:</b> 
+                <ul>
+                    <li class="subpoint"><code>union union_name { data_type member1; ... };</code></li>
+                    <li class="subpoint">Example: <code>union Data { int i; float f; char str[10]; };</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Union Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+union Data { int i; float f; char str[10]; };
+int main() {
+    union Data d;
+    d.i = 10;
+    printf("d.i = %d\n", d.i);
+    d.f = 220.5;
+    printf("d.f = %.1f\n", d.f);
+    strcpy(d.str, "Hello");
+    printf("d.str = %s\n", d.str);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+d.i = 10<br>
+d.f = 220.5<br>
+d.str = Hello<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Comparison:</b>
+                <ul>
+                    <li class="subpoint"><b>Structure:</b> All members have separate memory.</li>
+                    <li class="subpoint"><b>Union:</b> All members share memory; size equals largest member.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Pointers</h2>
+        <ul>
+            <li class="detail"><b>Introduction:</b> 
+                <ul>
+                    <li class="subpoint">Pointer is a variable that stores the address of another variable.</li>
+                    <li class="subpoint">Pointers enable dynamic memory allocation, efficient array and structure handling, and function argument passing by reference.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Syntax:</b> 
+                <ul>
+                    <li class="subpoint"><code>data_type *pointer_name;</code></li>
+                    <li class="subpoint">Example: <code>int *p;</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Usage:</b> 
+                <ul>
+                    <li class="subpoint">Dynamic memory allocation (<code>malloc</code>, <code>calloc</code>, <code>free</code>).</li>
+                    <li class="subpoint">Arrays and strings.</li>
+                    <li class="subpoint">Functions (call by reference).</li>
+                    <li class="subpoint">Structures and linked lists.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Value and Address:</b> 
+                <ul>
+                    <li class="subpoint"><code>&amp;</code> gives address of variable.</li>
+                    <li class="subpoint"><code>*</code> dereferences pointer to get value.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Declaration and Initialization:</b> 
+                <ul>
+                    <li class="subpoint"><code>int *p; p = &amp;a;</code></li>
+                    <li class="subpoint">Always initialize pointers before use to avoid undefined behavior.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Pointer Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a = 5;
+    int *p = &amp;a;
+    printf("Value: %d, Address: %p\n", *p, p);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+Value: 5, Address: 0x...<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Pointer and Function (Example):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+void update(int *p) { *p = 10; }
+int main() {
+    int a = 5;
+    update(&amp;a);
+    printf("Updated value: %d\n", a);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+Updated value: 10<br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Call by Reference (Example):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("\nExecuted by Bishwas Ghimire\n");
+}
+int main() {
+    int x = 2, y = 3;
+    swap(&amp;x, &amp;y);
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+Executed by Bishwas Ghimire<br>
+x = 3, y = 2
+                </div>
+            </li>
+            <li class="detail"><b>Pointer with Arrays (Example):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int arr[5] = {1,2,3,4,5};
+    int *p = arr;
+    for(int i=0; i&lt;5; i++)
+        printf("%d ", *(p+i));
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+                <div style="background:#222;color:#eee;padding:12px 18px;border-radius:6px;font-family:monospace;margin-top:8px;box-shadow:0 0 0 2px #333;">
+$ ./a.exe<br>
+1 2 3 4 5 <br>
+Executed by Bishwas Ghimire
+                </div>
+            </li>
+            <li class="detail"><b>Pointer Arithmetic:</b>
+                <ul>
+                    <li class="subpoint">Increment/decrement pointer to move to next/previous element.</li>
+                    <li class="subpoint">Difference between two pointers gives number of elements between them.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Null Pointer:</b>
+                <ul>
+                    <li class="subpoint">Pointer with value <code>NULL</code> (0). Used for error checking.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Dangling Pointer:</b>
+                <ul>
+                    <li class="subpoint">Pointer pointing to memory that has been freed.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Wild Pointer:</b>
+                <ul>
+                    <li class="subpoint">Uninitialized pointer. May cause unpredictable behavior.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Advantages:</b> Efficient memory usage, dynamic allocation, faster access, flexible data structures.</li>
+            <li class="detail"><b>Disadvantages:</b> Complexity, risk of errors (dangling, wild pointers), memory leaks.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>File Handling</h2>
+        <ul>
+            <li class="detail"><b>Concept:</b> 
+                <ul>
+                    <li class="subpoint">Data files store information permanently.</li>
+                    <li class="subpoint">File handling allows reading/writing data to files using C standard library functions.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Need:</b> 
+                <ul>
+                    <li class="subpoint">To store large data, retrieve, update, and maintain records.</li>
+                    <li class="subpoint">Data persistence beyond program execution.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Types:</b> 
+                <ul>
+                    <li class="subpoint"><b>Sequential Files:</b> Data accessed in order (e.g., text files).</li>
+                    <li class="subpoint"><b>Random Files:</b> Data accessed at any position (e.g., binary files).</li>
+                </ul>
+            </li>
+            <li class="detail"><b>File Handling Functions:</b>
+                <ul>
+                    <li class="subpoint"><code>fopen()</code>: Opens file. Returns <code>FILE*</code>.</li>
+                    <li class="subpoint"><code>fclose()</code>: Closes file.</li>
+                    <li class="subpoint"><code>getc()</code>, <code>putc()</code>: Read/write character.</li>
+                    <li class="subpoint"><code>fprintf()</code>, <code>fscanf()</code>: Write/read formatted data.</li>
+                    <li class="subpoint"><code>getw()</code>, <code>putw()</code>: Read/write integer.</li>
+                    <li class="subpoint"><code>fgets()</code>, <code>fputs()</code>: Read/write string.</li>
+                    <li class="subpoint"><code>fread()</code>, <code>fwrite()</code>: Read/write block of data.</li>
+                    <li class="subpoint"><code>remove()</code>, <code>rename()</code>: Delete/rename file.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Random Access Functions:</b>
+                <ul>
+                    <li class="subpoint"><code>fseek()</code>: Move file pointer.</li>
+                    <li class="subpoint"><code>rewind()</code>: Move pointer to start.</li>
+                    <li class="subpoint"><code>ftell()</code>: Get current position.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>File Opening Modes:</b>
+                <ul>
+                    <li class="subpoint"><code>r</code>: Read</li>
+                    <li class="subpoint"><code>r+</code>: Read/Write</li>
+                    <li class="subpoint"><code>w</code>: Write (creates new file or overwrites)</li>
+                    <li class="subpoint"><code>w+</code>: Write/Read</li>
+                    <li class="subpoint"><code>a</code>: Append</li>
+                    <li class="subpoint"><code>a+</code>: Append/Read</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Steps to Work with File:</b>
+                <ol>
+                    <li>Define File Pointer: <code>FILE *fp;</code></li>
+                    <li>Open File: <code>fp = fopen("file.txt", "r");</code></li>
+                    <li>Read/Write/Append Operations</li>
+                    <li>Close File: <code>fclose(fp);</code></li>
+                </ol>
+            </li>
+            <li class="detail"><b>Reading Data:</b> 
+                <ul>
+                    <li class="subpoint">Use <code>fscanf()</code> for formatted input.</li>
+                    <li class="subpoint">Use <code>fgets()</code> for string input.</li>
+                    <li class="subpoint">Use <code>getc()</code> for character input.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Writing Data:</b> 
+                <ul>
+                    <li class="subpoint">Use <code>fprintf()</code> for formatted output.</li>
+                    <li class="subpoint">Use <code>fputs()</code> for string output.</li>
+                    <li class="subpoint">Use <code>putc()</code> for character output.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Appending Data:</b> 
+                <ul>
+                    <li class="subpoint">Open file in append mode (<code>a</code>).</li>
+                    <li class="subpoint">New data is added at the end of file.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>End of File (EOF):</b> 
+                <ul>
+                    <li class="subpoint">Indicates end of file; used in loops (<code>while(!feof(fp))</code>).</li>
+                    <li class="subpoint"><code>EOF</code> is a constant defined in <code>stdio.h</code>.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Error Handling:</b>
+                <ul>
+                    <li class="subpoint">Check if file opened successfully: <code>if(fp == NULL)</code>.</li>
+                    <li class="subpoint">Handle errors gracefully.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Binary Files:</b>
+                <ul>
+                    <li class="subpoint">Use <code>fread()</code> and <code>fwrite()</code> for binary data.</li>
+                    <li class="subpoint">Open file in binary mode (<code>"rb"</code>, <code>"wb"</code>).</li>
+                </ul>
+            </li>
+            <li class="detail"><b>File Handling Example (Write and Read):</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    fp = fopen("example.txt", "w");
+    if(fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    fprintf(fp, "Hello, File Handling in C!\n");
+    fclose(fp);
+
+    fp = fopen("example.txt", "r");
+    if(fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    char buffer[100];
+    while(fgets(buffer, 100, fp) != NULL)
+        printf("%s", buffer);
+    fclose(fp);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+            </li>
+            <li class="detail"><b>Binary File Example:</b>
+                <div class="example">
+<pre>
+#include &lt;stdio.h&gt;
+struct Student {
+    int id;
+    char name[20];
+};
+int main() {
+    struct Student s = {101, "John"};
+    FILE *fp = fopen("student.dat", "wb");
+    if(fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    fwrite(&s, sizeof(s), 1, fp);
+    fclose(fp);
+
+    struct Student s2;
+    fp = fopen("student.dat", "rb");
+    fread(&s2, sizeof(s2), 1, fp);
+    fclose(fp);
+    printf("ID: %d, Name: %s\n", s2.id, s2.name);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Typedef Keyword in C</h2>
+        <ul>
+            <li class="detail"><b>Definition:</b> 
+                <ul>
+                    <li class="subpoint"><code>typedef</code> is used to create new data type names (aliases).</li>
+                    <li class="subpoint">Improves code readability and portability.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Syntax:</b> 
+                <ul>
+                    <li class="subpoint"><code>typedef existing_type new_name;</code></li>
+                    <li class="subpoint">Example: <code>typedef unsigned long ulong;</code></li>
+                </ul>
+            </li>
+            <li class="detail"><b>Simple Example:</b>
+                <div class="example">
+<pre>
+typedef unsigned long ulong;
+ulong a = 10, b = 20;
+printf("a = %lu, b = %lu\n", a, b);
+</pre>
+                </div>
+            </li>
+            <li class="detail"><b>Use:</b> 
+                <ul>
+                    <li class="subpoint">Simplifies complex declarations (e.g., pointers to functions).</li>
+                    <li class="subpoint">Makes code easier to maintain and understand.</li>
+                    <li class="subpoint">Used for portability across platforms.</li>
+                </ul>
+            </li>
+            <li class="detail"><b>Typedef with Structures:</b>
+                <div class="example">
+<pre>
+typedef struct {
+    int id;
+    char name[20];
+} Student;
+
+int main() {
+    Student s1 = {101, "John"};
+    printf("ID: %d, Name: %s\n", s1.id, s1.name);
+    printf("\nExecuted by Bishwas Ghimire\n");
+    return 0;
+}
+</pre>
+                </div>
+            </li>
+            <li class="detail"><b>Typedef with Pointers:</b>
+                <div class="example">
+<pre>
+typedef int* intptr;
+int a = 5;
+intptr p = &a;
+printf("Value: %d\n", *p);
+</pre>
+                </div>
+            </li>
+        </ul>
+    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
